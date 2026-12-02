@@ -20,23 +20,53 @@
   <p class="muted">Static evidence page accompanying the OSM import proposal.</p>
 
   <div class="card">
+    <h2 style="margin-top:0">How the import went</h2>
+    <p>
+      Two views of the campaign as a whole rather than of any one run:
+      a one-page summary of the final figures, and a replay of the
+      operator's work spreading across the city tile by tile.
+    </p>
+    <ul>
+      <li><a href="stats/"><strong>Wrap-up</strong></a> — the campaign in one page:
+        daily uploads, hands-on time, conflation funnel, top streets and
+        neighbourhoods, automation split. Generated from the tool database, so it
+        stays current as monthly maintenance accumulates.</li>
+      <li><a href="operator-animation.html">Operator activity</a> — a scrubable
+        replay of every review and upload across the 1,297 tiles, with idle gaps
+        compressed.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Proposal &amp; source</h2>
+    <ul>
+      <li><a href="https://github.com/toronto-maps/toronto-2-address-import/blob/main/IMPORT_PROPOSAL.mediawiki">Import proposal (MediaWiki)</a></li>
+      <li><a href="https://community.openstreetmap.org/t/address-import-for-toronto/119368">OSM community discussion</a></li>
+      <li><a href="https://github.com/toronto-maps/toronto-2-address-import">Tooling repository</a>
+        (engine: <a href="https://github.com/skfd/address-importer-friend">address-importer-friend</a>)</li>
+      <li><a href="https://github.com/toronto-maps/toronto-2-address-import/blob/main/LICENSE">MIT license</a></li>
+      <li>Data attribution: <a href="https://open.toronto.ca/open-data-licence/">Toronto Open Data</a> &amp; <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
     <h2 style="margin-top:0">Pilot run snapshot</h2>
     <p>
       A full, read-only mirror of one completed pilot run of the Flask review UI
-      — the Phase 1 tile <code>south-riverdale-nw-nw-ne</code>. Reviewer-facing
+      — the tile <code>high-park-swansea-sw-se</code>. Reviewer-facing
       pages are present (dashboard, run overview, review queue, per-candidate
       detail with Leaflet map, approved / skipped / ranges lists, audit log,
       per-tile map view). Interactive actions are visibly disabled;
       a banner explains why.
     </p>
     <p>
-      <a href="pilot/runs/676/"><strong>Open the pilot run →</strong></a>
+      <a href="pilot/runs/1298/"><strong>Open the pilot run →</strong></a>
     </p>
     <p class="muted" style="font-size:.9rem">
       Entry points: <a href="pilot/">dashboard</a> ·
-      <a href="pilot/runs/676/review/">review queue</a> ·
-      <a href="pilot/runs/676/audit/">audit log</a> ·
-      <a href="pilot/tiles/south-riverdale-nw-nw-ne/">per-tile map</a>
+      <a href="pilot/runs/1298/review/">review queue</a> ·
+      <a href="pilot/runs/1298/audit/">audit log</a> ·
+      <a href="pilot/tiles/high-park-swansea-sw-se/">per-tile map</a>
     </p>
   </div>
 
@@ -58,33 +88,9 @@
   </div>
 
   <div class="card">
-    <h2 style="margin-top:0">How the import went</h2>
-    <p>
-      Two views of the campaign as a whole rather than of any one run:
-      a one-page summary of the final figures, and a replay of the
-      operator's work spreading across the city tile by tile.
-    </p>
     <ul>
-      <li><a href="stats/"><strong>Wrap-up</strong></a> — the campaign in one page:
-        daily uploads, hands-on time, conflation funnel, top streets and
-        neighbourhoods, automation split. Generated from the tool database, so it
-        stays current as monthly maintenance accumulates.</li>
-      <li><a href="operator-animation.html">Operator activity</a> — a scrubable
-        replay of every review and upload across the 1,297 tiles, with idle gaps
-        compressed.</li>
       <li><a href="wrap-up.html">Wrap-up (closing day)</a> — the original
         hand-made one-pager, kept as a snapshot of the figures on 28 May 2026.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2 style="margin-top:0">Proposal &amp; source</h2>
-    <ul>
-      <li><a href="https://github.com/toronto-maps/toronto-2-address-import/blob/main/IMPORT_PROPOSAL.mediawiki">Import proposal (MediaWiki)</a></li>
-      <li><a href="https://community.openstreetmap.org/t/address-import-for-toronto/119368">OSM community discussion</a></li>
-      <li><a href="https://github.com/toronto-maps/toronto-2-address-import">Tooling repository</a></li>
-      <li><a href="https://github.com/toronto-maps/toronto-2-address-import/blob/main/LICENSE">MIT license</a></li>
-      <li>Data attribution: <a href="https://open.toronto.ca/open-data-licence/">Toronto Open Data</a> &amp; <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></li>
     </ul>
   </div>
 </body>
