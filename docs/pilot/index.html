@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Runs</title>
+  <title id="page-title">Runs</title>
   <script src="https://unpkg.com/htmx.org@1.9.12"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="assets/detail-map.js"></script>
   <script src="assets/review-keys.js" defer></script>
+  <script src="assets/tips.js" defer></script>
   <link rel="stylesheet" href="assets/site.css">
   
   <style>
@@ -32,18 +33,23 @@
 
 
 <body class="static-export">
+  
   <header>
     <span class="nav">
-      <a href="../index.html"><strong>t2 address import</strong></a>
+      <a href="../index.html" aria-current="page"><strong>t2 address import</strong></a>
       
       
       <a href="osm/index.html">OSM extract</a>
       <a href="streets/index.html">Streets</a>
       <a href="source/multi/index.html">Toronto Open Data ranges</a>
+      
       <a href="osm/multi/index.html">Multi-addresses</a>
       <a href="osm/multi/corners/index.html">Corners</a>
-      <a href="/osm/orphans">OSM not in source</a>
+      <a >OSM not in source</a>
+      
+      <a >Drift</a>
       <a href="data/index.html">Data</a>
+      
       
     </span>
     <span class="meta">
@@ -51,7 +57,7 @@
       <span class="sep">·</span>
       <a href="https://community.openstreetmap.org/t/address-import-for-toronto/119368" target="_blank" rel="noopener">OSM discussion</a>
       <span class="sep">·</span>
-      <a href="https://github.com/toronto-maps/toronto-2-address-import/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+      <a href="https://github.com/skfd/address-importer-friend/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
       <span class="sep">·</span>
       <a href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener">Toronto Open Data</a>
       &amp;
@@ -120,16 +126,23 @@
     
   </h2>
   
-  <table>
-    <thead><tr><th>ID</th><th>Name</th><th>Created</th><th>BBox</th><th>Snap</th><th>Upload</th><th></th></tr></thead>
+  <table id="runs-table">
+    <thead><tr>
+      <th>ID</th><th>Name</th><th>Created</th><th>BBox</th><th>Snap</th>
+      <th class="sortable" data-sort="pending" title="Click to sort by pending review count">Pending <span class="sort-indicator muted"></span></th>
+      <th>Upload</th><th></th>
+    </tr></thead>
     <tbody>
       
-      <tr>
+      <tr data-uploaded="1">
         <td>1298</td>
         <td><a href="runs/1298/index.html">high-park-swansea-sw-se-2026-05-13</a></td>
         <td class="muted">2026-05-13T06:49:52.216507+00:00</td>
         <td class="muted">43.6334, -79.4806 → 43.6392, -79.4695</td>
         <td>42</td>
+        <td data-pending="0">
+          <span class="muted">0</span>
+        </td>
         <td>
           
           <span class="pill ok"
@@ -145,6 +158,43 @@
       
     </tbody>
   </table>
+  <script>
+    (function () {
+      var th = document.querySelector('#runs-table th.sortable[data-sort="pending"]');
+      if (!th) return;
+      th.style.cursor = 'pointer';
+      var indicator = th.querySelector('.sort-indicator');
+      var dir = 0; // 0 = unsorted (created_at desc), 1 = pending desc, 2 = pending asc
+      th.addEventListener('click', function () {
+        var tbody = document.querySelector('#runs-table tbody');
+        var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+        dir = (dir + 1) % 3;
+        if (dir === 0) {
+          // Restore original DOM order (created_at desc from the server).
+          rows.sort(function (a, b) {
+            return (a.dataset.origIdx | 0) - (b.dataset.origIdx | 0);
+          });
+          indicator.textContent = '';
+        } else {
+          var sign = dir === 1 ? -1 : 1;
+          rows.sort(function (a, b) {
+            // Uploaded runs always sink to the bottom regardless of direction.
+            var au = (a.dataset.uploaded | 0) - (b.dataset.uploaded | 0);
+            if (au !== 0) return au;
+            var av = parseInt(a.querySelector('td[data-pending]').dataset.pending, 10) || 0;
+            var bv = parseInt(b.querySelector('td[data-pending]').dataset.pending, 10) || 0;
+            return sign * (av - bv);
+          });
+          indicator.textContent = dir === 1 ? '▼' : '▲';
+        }
+        rows.forEach(function (r) { tbody.appendChild(r); });
+      });
+      // Stamp original index so we can restore it.
+      document.querySelectorAll('#runs-table tbody tr').forEach(function (r, i) {
+        r.dataset.origIdx = i;
+      });
+    })();
+  </script>
   
 </div>
 

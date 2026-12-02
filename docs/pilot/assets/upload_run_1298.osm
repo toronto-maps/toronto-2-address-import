@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<osm version="0.6" generator="t2-address-import">
+  <changeset>
+    <tag k="comment" v="Toronto Open Data address import, run=high-park-swansea-sw-se-2026-05-13"/>
+    <tag k="source" v="City of Toronto Open Data"/>
+    <tag k="import" v="yes"/>
+    <tag k="bot" v="no"/>
+    <tag k="created_by" v="address-importer-friend"/>
+    <tag k="import:client_token" v="d9cacf88-8404-44f9-abd4-1073423de7a4"/>
+    <tag k="import_plan" v="https://wiki.openstreetmap.org/wiki/Toronto/Import/AddressPoints"/>
+  </changeset>
+</osm>

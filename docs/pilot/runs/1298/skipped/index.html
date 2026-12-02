@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Skipped</title>
+  <title id="page-title">Skipped</title>
   <script src="https://unpkg.com/htmx.org@1.9.12"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../../../assets/detail-map.js"></script>
   <script src="../../../assets/review-keys.js" defer></script>
+  <script src="../../../assets/tips.js" defer></script>
   <link rel="stylesheet" href="../../../assets/site.css">
   
   <style>
@@ -32,18 +33,23 @@
 
 
 <body class="static-export run-uploaded">
+  
   <header>
     <span class="nav">
-      <a href="../../../../index.html"><strong>t2 address import</strong></a>
+      <a href="../../../../index.html" aria-current="page"><strong>t2 address import</strong></a>
       
       
       <a href="../../../osm/index.html">OSM extract</a>
       <a href="../../../streets/index.html">Streets</a>
       <a href="../../../source/multi/index.html">Toronto Open Data ranges</a>
+      
       <a href="../../../osm/multi/index.html">Multi-addresses</a>
       <a href="../../../osm/multi/corners/index.html">Corners</a>
-      <a href="/osm/orphans">OSM not in source</a>
+      <a >OSM not in source</a>
+      
+      <a >Drift</a>
       <a href="../../../data/index.html">Data</a>
+      
       
     </span>
     <span class="meta">
@@ -51,7 +57,7 @@
       <span class="sep">·</span>
       <a href="https://community.openstreetmap.org/t/address-import-for-toronto/119368" target="_blank" rel="noopener">OSM discussion</a>
       <span class="sep">·</span>
-      <a href="https://github.com/toronto-maps/toronto-2-address-import/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+      <a href="https://github.com/skfd/address-importer-friend/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
       <span class="sep">·</span>
       <a href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener">Toronto Open Data</a>
       &amp;
@@ -115,7 +121,8 @@
     
 <div class="card">
   <h2>Skipped <span class="muted">(run #1298, 72)</span></h2>
-  <p><a href="../index.html">← run</a></p>
+  <p style="display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;"><a href="../index.html">← run</a> 
+</p>
   <p class="muted">Not uploaded. <code>MATCH</code> = already in OSM. <code>SKIPPED</code> = address range (kept for reference only). Click an item to review details and override the decision.</p>
   
     
@@ -136,6 +143,9 @@
     
       <label><input type="checkbox" name="verdicts" value="MATCH_FAR"
                     > MATCH_FAR</label>
+    
+      <label><input type="checkbox" name="verdicts" value="MATCH_LISTED"
+                    > MATCH_LISTED</label>
     
       <label><input type="checkbox" name="verdicts" value="MISSING"
                     > MISSING</label>
@@ -177,6 +187,30 @@
   
 </div>
 
+
+
+
+<div class="card" id="upload-bar"
+     style="display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;">
+  <form method="post" action="#" class="inline" id="upload-bar-form">
+    <button title="Upload the run&#39;s APPROVED candidates to OSM as a changeset via the API."
+            disabled>Upload to OSM</button>
+  </form>
+  
+  <span class="pill ok"
+        data-tip="Successfully uploaded to OSM as a changeset.">uploaded</span>
+  
+  <span class="muted">0 APPROVED ready</span>
+  
+  <a href="https://master.apis.dev.openstreetmap.org/changeset/182585291" target="_blank" rel="noopener">cs #182585291</a>
+  
+  <span class="muted">shortcut: <code>g</code> then <code>u</code></span>
+  <span class="muted" id="upload-chord-hint" hidden>press <code>u</code> to upload…</span>
+  <a href="../index.html#upload" class="muted" style="margin-left:auto;">full upload panel →</a>
+  
+</div>
+
+
 <div class="grid-2">
   <div class="card" id="skipped-list" style="max-height: 70vh; overflow: auto;">
   
@@ -189,13 +223,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63906&mlon=-79.47154#map=19/43.63906/-79.47154"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63906/-79.47154"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -213,13 +247,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.6381&mlon=-79.47607#map=19/43.6381/-79.47607"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.6381/-79.47607"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -237,13 +271,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63873&mlon=-79.47742#map=19/43.63873/-79.47742"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63873/-79.47742"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -261,13 +295,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63808&mlon=-79.47659#map=19/43.63808/-79.47659"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63808/-79.47659"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -285,13 +319,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63735&mlon=-79.47566#map=19/43.63735/-79.47566"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63735/-79.47566"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -309,13 +343,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.6374&mlon=-79.47215#map=19/43.6374/-79.47215"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.6374/-79.47215"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -337,7 +371,7 @@
         <span class="muted">(range 26–28)</span>
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63879&mlon=-79.4761#map=19/43.63879/-79.4761"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63879/-79.4761"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
@@ -360,13 +394,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63725&mlon=-79.47551#map=19/43.63725/-79.47551"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63725/-79.47551"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -384,13 +418,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.6385&mlon=-79.47518#map=19/43.6385/-79.47518"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.6385/-79.47518"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -408,13 +442,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63709&mlon=-79.47526#map=19/43.63709/-79.47526"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63709/-79.47526"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -432,13 +466,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63871&mlon=-79.477#map=19/43.63871/-79.477"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63871/-79.477"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -456,13 +490,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63888&mlon=-79.47769#map=19/43.63888/-79.47769"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63888/-79.47769"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -480,13 +514,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63908&mlon=-79.47719#map=19/43.63908/-79.47719"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63908/-79.47719"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -504,13 +538,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63681&mlon=-79.47419#map=19/43.63681/-79.47419"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63681/-79.47419"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -528,13 +562,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63906&mlon=-79.46965#map=19/43.63906/-79.46965"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63906/-79.46965"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -552,13 +586,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63747&mlon=-79.4711#map=19/43.63747/-79.4711"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63747/-79.4711"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -576,13 +610,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63834&mlon=-79.47574#map=19/43.63834/-79.47574"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63834/-79.47574"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -600,13 +634,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.6363&mlon=-79.47021#map=19/43.6363/-79.47021"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.6363/-79.47021"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -624,13 +658,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.6386&mlon=-79.47108#map=19/43.6386/-79.47108"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.6386/-79.47108"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -648,13 +682,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.639&mlon=-79.46957#map=19/43.639/-79.46957"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.639/-79.46957"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -672,13 +706,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63762&mlon=-79.47125#map=19/43.63762/-79.47125"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63762/-79.47125"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -696,13 +730,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63889&mlon=-79.47709#map=19/43.63889/-79.47709"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63889/-79.47709"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -720,13 +754,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.6391&mlon=-79.47259#map=19/43.6391/-79.47259"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.6391/-79.47259"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -744,13 +778,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63799&mlon=-79.47608#map=19/43.63799/-79.47608"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63799/-79.47608"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -768,13 +802,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63777&mlon=-79.4759#map=19/43.63777/-79.4759"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63777/-79.4759"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -792,13 +826,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63911&mlon=-79.47647#map=19/43.63911/-79.47647"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63911/-79.47647"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -816,13 +850,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63805&mlon=-79.47468#map=19/43.63805/-79.47468"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63805/-79.47468"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -840,13 +874,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63744&mlon=-79.47572#map=19/43.63744/-79.47572"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63744/-79.47572"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -864,13 +898,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63836&mlon=-79.4709#map=19/43.63836/-79.4709"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63836/-79.4709"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -888,13 +922,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63836&mlon=-79.47616#map=19/43.63836/-79.47616"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63836/-79.47616"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -912,13 +946,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63767&mlon=-79.47587#map=19/43.63767/-79.47587"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63767/-79.47587"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -936,13 +970,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.6377&mlon=-79.47132#map=19/43.6377/-79.47132"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.6377/-79.47132"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -960,13 +994,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63579&mlon=-79.47125#map=19/43.63579/-79.47125"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63579/-79.47125"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -984,13 +1018,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63759&mlon=-79.47302#map=19/43.63759/-79.47302"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63759/-79.47302"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1008,13 +1042,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63911&mlon=-79.46973#map=19/43.63911/-79.46973"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63911/-79.46973"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1032,13 +1066,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63755&mlon=-79.47574#map=19/43.63755/-79.47574"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63755/-79.47574"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1056,13 +1090,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63827&mlon=-79.47084#map=19/43.63827/-79.47084"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63827/-79.47084"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1080,13 +1114,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63794&mlon=-79.47601#map=19/43.63794/-79.47601"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63794/-79.47601"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1104,13 +1138,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63851&mlon=-79.47097#map=19/43.63851/-79.47097"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63851/-79.47097"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1128,13 +1162,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63854&mlon=-79.47007#map=19/43.63854/-79.47007"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63854/-79.47007"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1152,13 +1186,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.6382&mlon=-79.47608#map=19/43.6382/-79.47608"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.6382/-79.47608"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1176,13 +1210,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63823&mlon=-79.47069#map=19/43.63823/-79.47069"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63823/-79.47069"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1200,13 +1234,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63755&mlon=-79.47117#map=19/43.63755/-79.47117"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63755/-79.47117"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1224,13 +1258,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63876&mlon=-79.47638#map=19/43.63876/-79.47638"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63876/-79.47638"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1248,13 +1282,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63842&mlon=-79.47091#map=19/43.63842/-79.47091"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63842/-79.47091"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1272,13 +1306,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63777&mlon=-79.4714#map=19/43.63777/-79.4714"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63777/-79.4714"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1296,13 +1330,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63774&mlon=-79.47459#map=19/43.63774/-79.47459"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63774/-79.47459"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1320,13 +1354,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63867&mlon=-79.47116#map=19/43.63867/-79.47116"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63867/-79.47116"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1344,13 +1378,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63785&mlon=-79.47594#map=19/43.63785/-79.47594"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63785/-79.47594"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1368,13 +1402,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63865&mlon=-79.47636#map=19/43.63865/-79.47636"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63865/-79.47636"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1392,13 +1426,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63856&mlon=-79.47631#map=19/43.63856/-79.47631"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63856/-79.47631"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1416,13 +1450,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63815&mlon=-79.47563#map=19/43.63815/-79.47563"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63815/-79.47563"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1440,13 +1474,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63895&mlon=-79.47786#map=19/43.63895/-79.47786"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63895/-79.47786"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1464,13 +1498,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63751&mlon=-79.47114#map=19/43.63751/-79.47114"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63751/-79.47114"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1488,13 +1522,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63741&mlon=-79.47423#map=19/43.63741/-79.47423"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63741/-79.47423"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1512,13 +1546,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.6388&mlon=-79.47757#map=19/43.6388/-79.47757"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.6388/-79.47757"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1536,13 +1570,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63786&mlon=-79.4715#map=19/43.63786/-79.4715"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63786/-79.4715"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1560,13 +1594,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63879&mlon=-79.47118#map=19/43.63879/-79.47118"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63879/-79.47118"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1584,13 +1618,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63781&mlon=-79.47144#map=19/43.63781/-79.47144"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63781/-79.47144"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1608,13 +1642,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63588&mlon=-79.47362#map=19/43.63588/-79.47362"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63588/-79.47362"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1632,13 +1666,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63847&mlon=-79.47627#map=19/43.63847/-79.47627"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63847/-79.47627"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1656,13 +1690,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63879&mlon=-79.47384#map=19/43.63879/-79.47384"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63879/-79.47384"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1680,13 +1714,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63887&mlon=-79.47616#map=19/43.63887/-79.47616"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63887/-79.47616"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1704,13 +1738,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63761&mlon=-79.4744#map=19/43.63761/-79.4744"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63761/-79.4744"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1728,13 +1762,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63774&mlon=-79.47137#map=19/43.63774/-79.47137"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63774/-79.47137"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1752,13 +1786,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63766&mlon=-79.47129#map=19/43.63766/-79.47129"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63766/-79.47129"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1776,13 +1810,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63861&mlon=-79.47719#map=19/43.63861/-79.47719"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63861/-79.47719"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1800,13 +1834,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63744&mlon=-79.47106#map=19/43.63744/-79.47106"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63744/-79.47106"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1826,13 +1860,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63798&mlon=-79.47551#map=19/43.63798/-79.47551"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63798/-79.47551"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1850,13 +1884,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63899&mlon=-79.47716#map=19/43.63899/-79.47716"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63899/-79.47716"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1874,13 +1908,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63759&mlon=-79.47121#map=19/43.63759/-79.47121"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63759/-79.47121"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       
@@ -1898,13 +1932,13 @@
       
       
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63809&mlon=-79.47056#map=19/43.63809/-79.47056"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63809/-79.47056"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       
-        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</span>
+        <span class="pill ok" data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</span>
         <span class="muted">already in OSM</span>
       
       

@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Audit</title>
+  <title id="page-title">Audit</title>
   <script src="https://unpkg.com/htmx.org@1.9.12"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../../../assets/detail-map.js"></script>
   <script src="../../../assets/review-keys.js" defer></script>
+  <script src="../../../assets/tips.js" defer></script>
   <link rel="stylesheet" href="../../../assets/site.css">
   
   <style>
@@ -32,18 +33,23 @@
 
 
 <body class="static-export run-uploaded">
+  
   <header>
     <span class="nav">
-      <a href="../../../../index.html"><strong>t2 address import</strong></a>
+      <a href="../../../../index.html" aria-current="page"><strong>t2 address import</strong></a>
       
       
       <a href="../../../osm/index.html">OSM extract</a>
       <a href="../../../streets/index.html">Streets</a>
       <a href="../../../source/multi/index.html">Toronto Open Data ranges</a>
+      
       <a href="../../../osm/multi/index.html">Multi-addresses</a>
       <a href="../../../osm/multi/corners/index.html">Corners</a>
-      <a href="/osm/orphans">OSM not in source</a>
+      <a >OSM not in source</a>
+      
+      <a >Drift</a>
       <a href="../../../data/index.html">Data</a>
+      
       
     </span>
     <span class="meta">
@@ -51,7 +57,7 @@
       <span class="sep">·</span>
       <a href="https://community.openstreetmap.org/t/address-import-for-toronto/119368" target="_blank" rel="noopener">OSM discussion</a>
       <span class="sep">·</span>
-      <a href="https://github.com/toronto-maps/toronto-2-address-import/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+      <a href="https://github.com/skfd/address-importer-friend/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
       <span class="sep">·</span>
       <a href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener">Toronto Open Data</a>
       &amp;
@@ -126,6 +132,30 @@
   <table>
     <thead><tr><th>ts</th><th>actor</th><th>type</th><th>cand</th><th>payload</th></tr></thead>
     <tbody>
+      
+      <tr>
+        <td class="muted">2026-05-21T01:46:58.259066+00:00</td>
+        <td>apply_drift_flags</td>
+        <td><code>CHECK_FLAGGED</code></td>
+        <td>10906256</td>
+        <td class="muted">
+          
+            <code>{&#39;check_id&#39;: &#39;match_number_drift&#39;, &#39;reason&#39;: &#39;match_number_drift&#39;, &#39;severity&#39;: &#39;warn&#39;}</code>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="muted">2026-05-21T01:46:58.258180+00:00</td>
+        <td>apply_drift_flags</td>
+        <td><code>CHECK_FLAGGED</code></td>
+        <td>869822</td>
+        <td class="muted">
+          
+            <code>{&#39;check_id&#39;: &#39;match_number_drift&#39;, &#39;reason&#39;: &#39;match_number_drift&#39;, &#39;severity&#39;: &#39;warn&#39;}</code>
+          
+        </td>
+      </tr>
       
       <tr>
         <td class="muted">2026-05-13T06:55:10.021891+00:00</td>
@@ -3616,7 +3646,7 @@
         <td class="muted">
           
             
-            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</strong>
+            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</strong>
               
                 · way-polygon #32253954 (polygon)
                 · <span data-tip="Distance in metres to the nearest OSM feature.">5.6m</span>
@@ -3696,7 +3726,7 @@
         <td class="muted">
           
             
-            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</strong>
+            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</strong>
               
                 · way-polygon #214781551 (polygon)
                 · <span data-tip="Distance in metres to the nearest OSM feature.">2.1m</span>
@@ -5596,7 +5626,7 @@
         <td class="muted">
           
             
-            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</strong>
+            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</strong>
               
                 · way-line #406954737
                 · <span data-tip="Distance in metres to the nearest OSM feature.">10.8m</span>
@@ -6096,7 +6126,7 @@
         <td class="muted">
           
             
-            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</strong>
+            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</strong>
               
                 · way-polygon #33409393 (polygon)
                 · <span data-tip="Distance in metres to the nearest OSM feature.">2.4m</span>
@@ -6141,7 +6171,7 @@
         <td class="muted">
           
             
-            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</strong>
+            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</strong>
               
                 · way-polygon #256670779 (polygon)
                 · <span data-tip="Distance in metres to the nearest OSM feature.">5.0m</span>
@@ -6683,7 +6713,7 @@
         <td class="muted">
           
             
-            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</strong>
+            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</strong>
               
                 · way-polygon #32253957 (polygon)
                 · <span data-tip="Distance in metres to the nearest OSM feature.">4.2m</span>
@@ -7403,7 +7433,7 @@
         <td class="muted">
           
             
-            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</strong>
+            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</strong>
               
                 · way-polygon #170273236 (polygon)
                 · <span data-tip="Distance in metres to the nearest OSM feature.">13.2m</span>
@@ -8008,7 +8038,7 @@
         <td class="muted">
           
             
-            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</strong>
+            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</strong>
               
                 · way-polygon #33409409 (polygon)
                 · <span data-tip="Distance in metres to the nearest OSM feature.">6.0m</span>
@@ -8228,7 +8258,7 @@
         <td class="muted">
           
             
-            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</strong>
+            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</strong>
               
                 · way-polygon #143672138 (polygon)
                 · <span data-tip="Distance in metres to the nearest OSM feature.">9.1m</span>
@@ -8490,7 +8520,7 @@
         <td class="muted">
           
             
-            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</strong>
+            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</strong>
               
                 · way-polygon #33409394 (polygon)
                 · <span data-tip="Distance in metres to the nearest OSM feature.">4.3m</span>
@@ -9095,7 +9125,7 @@
         <td class="muted">
           
             
-            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold — skip.">MATCH</strong>
+            <div><strong data-tip="Same housenumber+street already in OSM within the near threshold. Not uploaded unless you choose Upload new node, which adds a second copy.">MATCH</strong>
               
                 · way-polygon #33409401 (polygon)
                 · <span data-tip="Distance in metres to the nearest OSM feature.">6.3m</span>

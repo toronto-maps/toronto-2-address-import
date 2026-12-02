@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Streets</title>
+  <title id="page-title">Streets</title>
   <script src="https://unpkg.com/htmx.org@1.9.12"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../assets/detail-map.js"></script>
   <script src="../assets/review-keys.js" defer></script>
+  <script src="../assets/tips.js" defer></script>
   <link rel="stylesheet" href="../assets/site.css">
   
   <style>
@@ -32,18 +33,23 @@
 
 
 <body class="static-export">
+  
   <header>
     <span class="nav">
       <a href="../../index.html"><strong>t2 address import</strong></a>
       
       
       <a href="../osm/index.html">OSM extract</a>
-      <a href="index.html">Streets</a>
+      <a href="index.html" aria-current="page">Streets</a>
       <a href="../source/multi/index.html">Toronto Open Data ranges</a>
+      
       <a href="../osm/multi/index.html">Multi-addresses</a>
       <a href="../osm/multi/corners/index.html">Corners</a>
-      <a href="/osm/orphans">OSM not in source</a>
+      <a >OSM not in source</a>
+      
+      <a >Drift</a>
       <a href="../data/index.html">Data</a>
+      
       
     </span>
     <span class="meta">
@@ -51,7 +57,7 @@
       <span class="sep">·</span>
       <a href="https://community.openstreetmap.org/t/address-import-for-toronto/119368" target="_blank" rel="noopener">OSM discussion</a>
       <span class="sep">·</span>
-      <a href="https://github.com/toronto-maps/toronto-2-address-import/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+      <a href="https://github.com/skfd/address-importer-friend/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
       <span class="sep">·</span>
       <a href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener">Toronto Open Data</a>
       &amp;

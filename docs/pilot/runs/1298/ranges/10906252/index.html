@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Ranges</title>
+  <title id="page-title">Ranges</title>
   <script src="https://unpkg.com/htmx.org@1.9.12"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../../../../assets/detail-map.js"></script>
   <script src="../../../../assets/review-keys.js" defer></script>
+  <script src="../../../../assets/tips.js" defer></script>
   <link rel="stylesheet" href="../../../../assets/site.css">
   
   <style>
@@ -32,18 +33,23 @@
 
 
 <body class="static-export run-uploaded">
+  
   <header>
     <span class="nav">
-      <a href="../../../../../index.html"><strong>t2 address import</strong></a>
+      <a href="../../../../../index.html" aria-current="page"><strong>t2 address import</strong></a>
       
       
       <a href="../../../../osm/index.html">OSM extract</a>
       <a href="../../../../streets/index.html">Streets</a>
       <a href="../../../../source/multi/index.html">Toronto Open Data ranges</a>
+      
       <a href="../../../../osm/multi/index.html">Multi-addresses</a>
       <a href="../../../../osm/multi/corners/index.html">Corners</a>
-      <a href="/osm/orphans">OSM not in source</a>
+      <a >OSM not in source</a>
+      
+      <a >Drift</a>
       <a href="../../../../data/index.html">Data</a>
+      
       
     </span>
     <span class="meta">
@@ -51,7 +57,7 @@
       <span class="sep">·</span>
       <a href="https://community.openstreetmap.org/t/address-import-for-toronto/119368" target="_blank" rel="noopener">OSM discussion</a>
       <span class="sep">·</span>
-      <a href="https://github.com/toronto-maps/toronto-2-address-import/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+      <a href="https://github.com/skfd/address-importer-friend/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
       <span class="sep">·</span>
       <a href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener">Toronto Open Data</a>
       &amp;
@@ -162,14 +168,14 @@
       
       <span class="muted">(26–28)</span>
       
-      <a href="https://www.openstreetmap.org/?mlat=43.63879&mlon=-79.4761#map=19/43.63879/-79.4761"
+      <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63879/-79.4761"
          target="_blank" rel="noopener" class="muted" onclick="event.stopPropagation()"
          title="Open in OpenStreetMap">OSM↗</a>
       
       <br>
       <span class="pill" data-tip="Address range (e.g. 10–14) — reference only, not uploaded.">range</span>
       
-        <span class="pill warn" title="some integers in the range have no single-row counterpart">partial 1/2</span>
+        <span class="pill warn" data-tip="Some integers in this range have no single-row counterpart — the range is only partially covered by singles.">partial 1/2</span>
       
     </div>
   
@@ -202,7 +208,7 @@
   · <a href="index.html" title="Permalink">permalink</a>
   · lat <code>43.63879</code> lon <code>-79.4761</code>
   
-  · <a href="https://www.openstreetmap.org/?mlat=43.63879&mlon=-79.4761#map=19/43.63879/-79.4761" target="_blank" rel="noopener">open in OSM</a>
+  · <a href="https://www.openstreetmap.org/edit?editor=id#map=21/43.63879/-79.4761" target="_blank" rel="noopener">open in OSM</a>
   
 </p>
 <p>Range: <strong>26–28 Ripley Avenue</strong>
@@ -215,15 +221,15 @@
   <span class="muted">— which integers in this range appear as single-row source addresses on the same street + municipality (run's snapshot)</span>
   <div style="margin-top:.4rem;">
     Parity-stepped (every 2 from 26):
-    <strong>1 / 2</strong>
+    <strong>0 / 2</strong>
     
-    <span class="pill warn">50%</span>
-    · Every integer: <strong>1 / 3</strong>
+    <span class="pill bad">0%</span>
+    · Every integer: <strong>0 / 3</strong>
   </div>
   <div style="margin-top:.5rem; display:flex; flex-wrap:wrap; gap:.25rem;">
     
       
-        <span class="pill ok" title="26A Ripley Ave · 43.63875, -79.47607">26</span>
+        <span class="pill bad" title="not present as a single-row source address">26</span>
       
     
       
@@ -232,10 +238,6 @@
     
   </div>
   
-  
-    <div class="muted" style="margin-top:.35rem; font-size:.85rem;">
-      Missing singles (1): 28
-    </div>
   
 </div>
 
@@ -248,6 +250,7 @@
   <span class="muted">Siblings in view —</span>
   <span style="display:inline-block;width:.7em;height:.7em;background:#2ca02c;border-radius:50%;border:1px solid #fff"></span> MATCH
   · <span style="display:inline-block;width:.7em;height:.7em;background:#e0a81c;border-radius:50%;border:1px solid #fff"></span> MATCH_FAR
+  · <span style="display:inline-block;width:.7em;height:.7em;background:#0d9488;border-radius:50%;border:1px solid #fff"></span> MATCH_LISTED
   · <span style="display:inline-block;width:.7em;height:.7em;background:#e36c1d;border-radius:50%;border:1px solid #fff"></span> MISSING
   · <span style="display:inline-block;width:.7em;height:.7em;background:#888;border-radius:50%;border:1px solid #fff"></span> SKIPPED
   · <span style="display:inline-block;width:.7em;height:.7em;border:2px solid #7a3fc2;border-radius:50%;background:#fff"></span> OSM address
@@ -273,7 +276,7 @@
     const siblingOsm   = L.layerGroup().addTo(map);
     const interpLayer  = L.layerGroup().addTo(map);
     const sourceSingles = L.layerGroup().addTo(map);
-    const singlesData = [{"address_full": "26A Ripley Ave", "address_point_id": 14204776, "lat": 43.63875, "lon": -79.47607, "num": 26}];
+    const singlesData = [];
     const sourceSingleIcon = L.divIcon({
       className: '',
       html: '<div style="width:10px;height:10px;background:#16a34a;border:2px solid #fff;border-radius:50%;box-shadow:0 0 2px #0006"></div>',
@@ -304,7 +307,7 @@
       const parts = [`<strong>${esc(nums)} ${esc(w.street || '')}</strong>`];
       parts.push(`<div style="margin-top:.25rem"><span class="pill" style="background:#f5d0fe">interpolation: ${esc(w.interpolation || '?')}</span></div>`);
       parts.push(`<div class="muted" style="margin-top:.25rem">way #${esc(w.id)}</div>`);
-      parts.push(`<div style="margin-top:.25rem"><a href="https://www.openstreetmap.org/way/${esc(w.id)}" target="_blank" rel="noopener">Open in OSM ↗</a></div>`);
+      parts.push(`<div style="margin-top:.25rem"><a href="https://www.openstreetmap.org/edit?editor=id&way=${esc(w.id)}" target="_blank" rel="noopener">Open in OSM ↗</a></div>`);
       return parts.join('');
     }
 
@@ -321,14 +324,14 @@
       }
       for (const c of cands) {
         if (c.lat == null || c.lon == null) continue;
-        const m = L.marker([c.lat, c.lon], {icon: candIcon(c.verdict), title: c.address || `#${c.candidate_id}`});
+        const m = L.marker([c.lat, c.lon], {icon: candIcon(c.verdict), title: (c.address || `#${c.candidate_id}`) + (c.unit ? `, unit ${c.unit}` : '')});
         m.bindPopup(candPopup(c));
         siblingCands.addLayer(m);
       }
       for (const o of osm) {
         if (o.lat == null || o.lon == null) continue;
         const icon = o.kind === 'poi' ? osmPoiIcon : osmAddrIcon;
-        const title = (o.kind === 'poi' ? 'POI: ' : '') + (`${o.housenumber || ''} ${o.street || ''}`.trim() || `${o.type} #${o.id}`);
+        const title = (o.kind === 'poi' ? 'POI: ' : '') + (`${o.housenumber || ''} ${o.street || ''}`.trim() || `${o.type} #${o.id}`) + (o.unit ? `, unit ${o.unit}` : '');
         const m = L.marker([o.lat, o.lon], {icon, title});
         m.bindPopup(osmPopup(o));
         siblingOsm.addLayer(m);
@@ -353,7 +356,7 @@
         } else {
           const rows = interp.map(w => {
             const nums = w.endpoints.map(e => e.housenumber).filter(Boolean).join('–') || '?';
-            return `<li><a href="https://www.openstreetmap.org/way/${esc(w.id)}" target="_blank" rel="noopener">way #${esc(w.id)}</a> — ${esc(nums)} (<code>${esc(w.interpolation || '?')}</code>)</li>`;
+            return `<li><a href="https://www.openstreetmap.org/edit?editor=id&way=${esc(w.id)}" target="_blank" rel="noopener">way #${esc(w.id)}</a> — ${esc(nums)} (<code>${esc(w.interpolation || '?')}</code>)</li>`;
           }).join('');
           summary.innerHTML = `<strong>${interp.length}</strong> interpolation way(s) in view: <ul style="margin:.3rem 0 0; padding-left:1.2rem;">${rows}</ul>`;
         }

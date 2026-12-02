@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Approved</title>
+  <title id="page-title">Approved</title>
   <script src="https://unpkg.com/htmx.org@1.9.12"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../../../assets/detail-map.js"></script>
   <script src="../../../assets/review-keys.js" defer></script>
+  <script src="../../../assets/tips.js" defer></script>
   <link rel="stylesheet" href="../../../assets/site.css">
   
   <style>
@@ -32,18 +33,23 @@
 
 
 <body class="static-export run-uploaded">
+  
   <header>
     <span class="nav">
-      <a href="../../../../index.html"><strong>t2 address import</strong></a>
+      <a href="../../../../index.html" aria-current="page"><strong>t2 address import</strong></a>
       
       
       <a href="../../../osm/index.html">OSM extract</a>
       <a href="../../../streets/index.html">Streets</a>
       <a href="../../../source/multi/index.html">Toronto Open Data ranges</a>
+      
       <a href="../../../osm/multi/index.html">Multi-addresses</a>
       <a href="../../../osm/multi/corners/index.html">Corners</a>
-      <a href="/osm/orphans">OSM not in source</a>
+      <a >OSM not in source</a>
+      
+      <a >Drift</a>
       <a href="../../../data/index.html">Data</a>
+      
       
     </span>
     <span class="meta">
@@ -51,7 +57,7 @@
       <span class="sep">·</span>
       <a href="https://community.openstreetmap.org/t/address-import-for-toronto/119368" target="_blank" rel="noopener">OSM discussion</a>
       <span class="sep">·</span>
-      <a href="https://github.com/toronto-maps/toronto-2-address-import/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+      <a href="https://github.com/skfd/address-importer-friend/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
       <span class="sep">·</span>
       <a href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener">Toronto Open Data</a>
       &amp;
@@ -115,7 +121,8 @@
     
 <div class="card">
   <h2>Approved <span class="muted">(run #1298, 0)</span></h2>
-  <p><a href="../index.html">← run</a></p>
+  <p style="display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;"><a href="../index.html">← run</a> 
+</p>
   <p class="muted">Candidates staged for upload. <span class="pill ok">auto</span> = approved by pipeline (clean MISSING, no flags); <span class="pill warn">operator</span> = approved via review; <span class="pill warn">operator (override)</span> = operator overrode a prior auto-approval. Click an item to review details and override the decision.</p>
   
     
@@ -136,6 +143,9 @@
     
       <label><input type="checkbox" name="verdicts" value="MATCH_FAR"
                     > MATCH_FAR</label>
+    
+      <label><input type="checkbox" name="verdicts" value="MATCH_LISTED"
+                    > MATCH_LISTED</label>
     
       <label><input type="checkbox" name="verdicts" value="MISSING"
                     > MISSING</label>
@@ -176,6 +186,30 @@
 </script>
   
 </div>
+
+
+
+
+<div class="card" id="upload-bar"
+     style="display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;">
+  <form method="post" action="#" class="inline" id="upload-bar-form">
+    <button title="Upload the run&#39;s APPROVED candidates to OSM as a changeset via the API."
+            disabled>Upload to OSM</button>
+  </form>
+  
+  <span class="pill ok"
+        data-tip="Successfully uploaded to OSM as a changeset.">uploaded</span>
+  
+  <span class="muted">0 APPROVED ready</span>
+  
+  <a href="https://master.apis.dev.openstreetmap.org/changeset/182585291" target="_blank" rel="noopener">cs #182585291</a>
+  
+  <span class="muted">shortcut: <code>g</code> then <code>u</code></span>
+  <span class="muted" id="upload-chord-hint" hidden>press <code>u</code> to upload…</span>
+  <a href="../index.html#upload" class="muted" style="margin-left:auto;">full upload panel →</a>
+  
+</div>
+
 
 <div class="grid-2">
   <div class="card" id="approved-list" style="max-height: 70vh; overflow: auto;">

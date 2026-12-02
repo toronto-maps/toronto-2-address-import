@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Multi-addresses · OSM extract</title>
+  <title id="page-title">Multi-addresses · OSM extract</title>
   <script src="https://unpkg.com/htmx.org@1.9.12"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../../assets/detail-map.js"></script>
   <script src="../../assets/review-keys.js" defer></script>
+  <script src="../../assets/tips.js" defer></script>
   <link rel="stylesheet" href="../../assets/site.css">
   
   <style>
@@ -32,6 +33,7 @@
 
 
 <body class="static-export">
+  
   <header>
     <span class="nav">
       <a href="../../../index.html"><strong>t2 address import</strong></a>
@@ -40,10 +42,14 @@
       <a href="../index.html">OSM extract</a>
       <a href="../../streets/index.html">Streets</a>
       <a href="../../source/multi/index.html">Toronto Open Data ranges</a>
-      <a href="index.html">Multi-addresses</a>
+      
+      <a href="index.html" aria-current="page">Multi-addresses</a>
       <a href="corners/index.html">Corners</a>
-      <a href="/osm/orphans">OSM not in source</a>
+      <a >OSM not in source</a>
+      
+      <a >Drift</a>
       <a href="../../data/index.html">Data</a>
+      
       
     </span>
     <span class="meta">
@@ -51,7 +57,7 @@
       <span class="sep">·</span>
       <a href="https://community.openstreetmap.org/t/address-import-for-toronto/119368" target="_blank" rel="noopener">OSM discussion</a>
       <span class="sep">·</span>
-      <a href="https://github.com/toronto-maps/toronto-2-address-import/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+      <a href="https://github.com/skfd/address-importer-friend/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
       <span class="sep">·</span>
       <a href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener">Toronto Open Data</a>
       &amp;
@@ -132,15 +138,15 @@
 </style>
 
 <div class="card">
-  <h2>Multi-address housenumbers <span class="pill">3,599</span></h2>
+  <h2>Multi-address housenumbers <span class="pill">3,593</span></h2>
   
     <p class="muted">
-      Source: <code>C:\Users\kk\Code\toronto-2-address-import\data\osm\toronto-addresses.json</code> · 94.4 MiB
+      Source: <code>C:\Users\kk\Code\toronto-2-address-import\data\osm\toronto-addresses.json</code> · 94.5 MiB
     </p>
     <p>
-      Of <strong>264,624</strong> elements that carry
-      <code>addr:housenumber</code> (out of 334,308 total in the clipped extract),
-      <strong>3,599</strong>
+      Of <strong>264,841</strong> elements that carry
+      <code>addr:housenumber</code> (out of 334,521 total in the clipped extract),
+      <strong>3,593</strong>
       pack more than one street number into that tag — roughly
       1.36%.
       Addresses counted here are non-interpolation elements whose <code>addr:housenumber</code>
@@ -175,7 +181,7 @@
         <td class="num">748</td>
         <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:38.71635610766045%;
+    <span style="display:block; height:100%; width:38.83696780893043%;
                  background:#2563eb; border-radius:3px;"></span>
   </span></td>
         <td class="num">34</td>
@@ -184,14 +190,14 @@
       
       <tr>
         <td><span class="sep-glyph">,</span>Comma (non-canonical)</td>
-        <td class="num">1,932</td>
+        <td class="num">1,926</td>
         <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
     <span style="display:block; height:100%; width:100.0%;
                  background:#2563eb; border-radius:3px;"></span>
   </span></td>
         <td class="num">5</td>
-        <td class="num">1927</td>
+        <td class="num">1921</td>
       </tr>
       
       <tr>
@@ -199,7 +205,7 @@
         <td class="num">919</td>
         <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:47.56728778467909%;
+    <span style="display:block; height:100%; width:47.71547248182762%;
                  background:#2563eb; border-radius:3px;"></span>
   </span></td>
         <td class="num">98</td>
@@ -349,7 +355,7 @@
     <div>
       <h4 style="margin:.2rem 0 .4rem">
         <span class="sep-glyph">,</span>Comma (non-canonical)
-        <span class="muted" style="font-weight:normal">(1,932 total)</span>
+        <span class="muted" style="font-weight:normal">(1,926 total)</span>
       </h4>
       
       <table class="mini-tbl">
@@ -672,7 +678,7 @@
         <td>Yonge Street</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/540367575"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=540367575"
              target="_blank" rel="noopener">node/540367575</a>
         </td>
       </tr>
@@ -683,7 +689,7 @@
         <td>Highway 7</td>
         <td>Vaughan Valley Centre</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/429411947"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=429411947"
              target="_blank" rel="noopener">way/429411947</a>
         </td>
       </tr>
@@ -694,7 +700,7 @@
         <td>Consumers Road</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/2354349084"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=2354349084"
              target="_blank" rel="noopener">node/2354349084</a>
         </td>
       </tr>
@@ -705,7 +711,7 @@
         <td>Shorting Road</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/2818170008"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=2818170008"
              target="_blank" rel="noopener">node/2818170008</a>
         </td>
       </tr>
@@ -716,7 +722,7 @@
         <td>West Beaver Creek Rd</td>
         <td>Bahmadi Law Professional Corporation</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/4966102778"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=4966102778"
              target="_blank" rel="noopener">node/4966102778</a>
         </td>
       </tr>
@@ -727,7 +733,7 @@
         <td>Carlton Street</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/184503317"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=184503317"
              target="_blank" rel="noopener">way/184503317</a>
         </td>
       </tr>
@@ -738,7 +744,7 @@
         <td>Leslie Street</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/31926978"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=31926978"
              target="_blank" rel="noopener">way/31926978</a>
         </td>
       </tr>
@@ -749,7 +755,7 @@
         <td>Bathurst Street</td>
         <td>Rutherford Marketplace</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/172228707"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=172228707"
              target="_blank" rel="noopener">way/172228707</a>
         </td>
       </tr>
@@ -760,7 +766,7 @@
         <td>Victoria Park Avenue</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/2424896285"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=2424896285"
              target="_blank" rel="noopener">node/2424896285</a>
         </td>
       </tr>
@@ -771,7 +777,7 @@
         <td>Steeles Avenue East</td>
         <td>Steeles Heights Shopping Centre</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/38015387"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=38015387"
              target="_blank" rel="noopener">way/38015387</a>
         </td>
       </tr>
@@ -782,7 +788,7 @@
         <td>Lesmill Road</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/2082810640"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=2082810640"
              target="_blank" rel="noopener">node/2082810640</a>
         </td>
       </tr>
@@ -793,7 +799,7 @@
         <td>Brown&#39;s Line</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/335604102"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=335604102"
              target="_blank" rel="noopener">way/335604102</a>
         </td>
       </tr>
@@ -804,7 +810,7 @@
         <td>Don Mills Road</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/2355599061"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=2355599061"
              target="_blank" rel="noopener">node/2355599061</a>
         </td>
       </tr>
@@ -815,7 +821,7 @@
         <td>North Queen Street</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/58565877"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=58565877"
              target="_blank" rel="noopener">way/58565877</a>
         </td>
       </tr>
@@ -826,7 +832,7 @@
         <td>Lawrence Avenue East</td>
         <td>Centennial Plaza</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/14274001"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=14274001"
              target="_blank" rel="noopener">way/14274001</a>
         </td>
       </tr>
@@ -846,7 +852,7 @@
         <td>Avenue Road</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/2488659607"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=2488659607"
              target="_blank" rel="noopener">node/2488659607</a>
         </td>
       </tr>
@@ -856,7 +862,7 @@
         <td>Avenue Road</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/2488659614"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=2488659614"
              target="_blank" rel="noopener">node/2488659614</a>
         </td>
       </tr>
@@ -866,7 +872,7 @@
         <td>Avenue Road</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/2488659615"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=2488659615"
              target="_blank" rel="noopener">node/2488659615</a>
         </td>
       </tr>
@@ -876,7 +882,7 @@
         <td>Lake Shore Boulevard West</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/2818261929"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=2818261929"
              target="_blank" rel="noopener">node/2818261929</a>
         </td>
       </tr>
@@ -886,7 +892,7 @@
         <td>Lake Shore Boulevard West</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/2818261930"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=2818261930"
              target="_blank" rel="noopener">node/2818261930</a>
         </td>
       </tr>
@@ -896,7 +902,7 @@
         <td>Brown&#39;s Line</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/658010962"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=658010962"
              target="_blank" rel="noopener">way/658010962</a>
         </td>
       </tr>
@@ -906,7 +912,7 @@
         <td>Brown&#39;s Line</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/658010967"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=658010967"
              target="_blank" rel="noopener">way/658010967</a>
         </td>
       </tr>
@@ -916,7 +922,7 @@
         <td>Brown&#39;s Line</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/658011313"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=658011313"
              target="_blank" rel="noopener">way/658011313</a>
         </td>
       </tr>
@@ -926,7 +932,7 @@
         <td>Green Spring Drive</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/659549120"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=659549120"
              target="_blank" rel="noopener">way/659549120</a>
         </td>
       </tr>
@@ -936,7 +942,7 @@
         <td>Cherrywood Avenue</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/663871774"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=663871774"
              target="_blank" rel="noopener">way/663871774</a>
         </td>
       </tr>
@@ -946,7 +952,7 @@
         <td>Broadview Avenue</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/796681383"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=796681383"
              target="_blank" rel="noopener">way/796681383</a>
         </td>
       </tr>
@@ -975,7 +981,7 @@
             
             <tr>
               <td>2</td>
-              <td class="num">1,627</td>
+              <td class="num">1,621</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
     <span style="display:block; height:100%; width:100.0%;
@@ -988,7 +994,7 @@
               <td class="num">56</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:3.4419176398279046%;
+    <span style="display:block; height:100%; width:3.454657618753856%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -998,7 +1004,7 @@
               <td class="num">64</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:3.9336201598033185%;
+    <span style="display:block; height:100%; width:3.948180135718692%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1008,7 +1014,7 @@
               <td class="num">24</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:1.4751075599262446%;
+    <span style="display:block; height:100%; width:1.4805675508945095%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1018,7 +1024,7 @@
               <td class="num">55</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:3.380454824830977%;
+    <span style="display:block; height:100%; width:3.3929673041332507%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1028,7 +1034,7 @@
               <td class="num">26</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:1.5980331899200986%;
+    <span style="display:block; height:100%; width:1.6039481801357187%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1038,7 +1044,7 @@
               <td class="num">40</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:2.458512599877074%;
+    <span style="display:block; height:100%; width:2.4676125848241828%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1048,7 +1054,7 @@
               <td class="num">11</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:0.6760909649661955%;
+    <span style="display:block; height:100%; width:0.6785934608266502%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1058,7 +1064,7 @@
               <td class="num">13</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:0.7990165949600493%;
+    <span style="display:block; height:100%; width:0.8019740900678594%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1068,7 +1074,7 @@
               <td class="num">6</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:0.36877688998156116%;
+    <span style="display:block; height:100%; width:0.3701418877236274%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1078,7 +1084,7 @@
               <td class="num">5</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:0.30731407498463426%;
+    <span style="display:block; height:100%; width:0.30845157310302285%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1088,7 +1094,7 @@
               <td class="num">2</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:0.1229256299938537%;
+    <span style="display:block; height:100%; width:0.12338062924120913%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1098,7 +1104,7 @@
               <td class="num">2</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:0.1229256299938537%;
+    <span style="display:block; height:100%; width:0.12338062924120913%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1108,7 +1114,7 @@
               <td class="num">1</td>
               <td class="bar-cell"><span style="display:inline-block; vertical-align:middle; width:140px;
                background:#e5e7eb; border-radius:3px; height:10px;">
-    <span style="display:block; height:100%; width:0.06146281499692685%;
+    <span style="display:block; height:100%; width:0.061690314620604564%;
                  background:#7c3aed; border-radius:3px;"></span>
   </span></td>
             </tr>
@@ -1216,7 +1222,7 @@
 
 
 <div class="card">
-  <h3>Slash fractions <span class="pill">146</span></h3>
+  <h3>Slash fractions <span class="pill">147</span></h3>
   <div class="callout">
     Entries like <code>20 1/2</code> or <code>19/21</code> look multi-valued but are
     single addresses with half-number notation. They are reported separately so
@@ -1232,6 +1238,8 @@
       
       <tr><td class="hn">11 1/2</td><td class="num">3</td></tr>
       
+      <tr><td class="hn">33 1/2</td><td class="num">3</td></tr>
+      
       <tr><td class="hn">46 1/2</td><td class="num">2</td></tr>
       
       <tr><td class="hn">9 1/2</td><td class="num">2</td></tr>
@@ -1243,8 +1251,6 @@
       <tr><td class="hn">19 1/2</td><td class="num">2</td></tr>
       
       <tr><td class="hn">25 1/2</td><td class="num">2</td></tr>
-      
-      <tr><td class="hn">33 1/2</td><td class="num">2</td></tr>
       
       <tr><td class="hn">233 1/2</td><td class="num">2</td></tr>
       
@@ -1273,7 +1279,7 @@
         <td></td>
         <td>shop=laundry</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/364869639"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=364869639"
              target="_blank" rel="noopener">node/364869639</a>
         </td>
       </tr>
@@ -1285,7 +1291,7 @@
         <td></td>
         <td>shop=shoes</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/400946556"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=400946556"
              target="_blank" rel="noopener">node/400946556</a>
         </td>
       </tr>
@@ -1297,7 +1303,7 @@
         <td></td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/859672960"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=859672960"
              target="_blank" rel="noopener">node/859672960</a>
         </td>
       </tr>
@@ -1309,7 +1315,7 @@
         <td></td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/896553320"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=896553320"
              target="_blank" rel="noopener">node/896553320</a>
         </td>
       </tr>
@@ -1321,7 +1327,7 @@
         <td></td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/896707925"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=896707925"
              target="_blank" rel="noopener">node/896707925</a>
         </td>
       </tr>
@@ -1333,7 +1339,7 @@
         <td></td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/896723964"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=896723964"
              target="_blank" rel="noopener">node/896723964</a>
         </td>
       </tr>
@@ -1345,7 +1351,7 @@
         <td></td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/896729878"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=896729878"
              target="_blank" rel="noopener">node/896729878</a>
         </td>
       </tr>
@@ -1357,7 +1363,7 @@
         <td></td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/896730650"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=896730650"
              target="_blank" rel="noopener">node/896730650</a>
         </td>
       </tr>
@@ -1381,7 +1387,7 @@
         <td></td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/7399589585"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=7399589585"
              target="_blank" rel="noopener">node/7399589585</a>
         </td>
       </tr>
@@ -1393,7 +1399,7 @@
         <td></td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/12083672168"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=12083672168"
              target="_blank" rel="noopener">node/12083672168</a>
         </td>
       </tr>
@@ -1405,7 +1411,7 @@
         <td></td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/12083690370"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=12083690370"
              target="_blank" rel="noopener">node/12083690370</a>
         </td>
       </tr>
@@ -1417,7 +1423,7 @@
         <td></td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/13125721721"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=13125721721"
              target="_blank" rel="noopener">node/13125721721</a>
         </td>
       </tr>
@@ -1429,7 +1435,7 @@
         <td></td>
         <td>amenity=parking_entrance</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/13472710844"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=13472710844"
              target="_blank" rel="noopener">node/13472710844</a>
         </td>
       </tr>
@@ -1441,7 +1447,7 @@
         <td>university</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/20061267"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=20061267"
              target="_blank" rel="noopener">way/20061267</a>
         </td>
       </tr>
@@ -1453,7 +1459,7 @@
         <td>university</td>
         <td>amenity=university</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/23447393"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=23447393"
              target="_blank" rel="noopener">way/23447393</a>
         </td>
       </tr>
@@ -1465,7 +1471,7 @@
         <td>residential</td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/way/33424710"
+          <a href="https://www.openstreetmap.org/edit?editor=id&way=33424710"
              target="_blank" rel="noopener">way/33424710</a>
         </td>
       </tr>
@@ -1489,7 +1495,7 @@
         <td></td>
         <td>amenity=cafe</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/60930956"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=60930956"
              target="_blank" rel="noopener">node/60930956</a>
         </td>
       </tr>
@@ -1501,7 +1507,7 @@
         <td></td>
         <td>shop=convenience</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/281361815"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=281361815"
              target="_blank" rel="noopener">node/281361815</a>
         </td>
       </tr>
@@ -1513,7 +1519,7 @@
         <td></td>
         <td>shop=department_store</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/281667560"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=281667560"
              target="_blank" rel="noopener">node/281667560</a>
         </td>
       </tr>
@@ -1525,7 +1531,7 @@
         <td></td>
         <td>amenity=community_centre</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/368123827"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=368123827"
              target="_blank" rel="noopener">node/368123827</a>
         </td>
       </tr>
@@ -1537,7 +1543,7 @@
         <td></td>
         <td>shop=convenience</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/368127384"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=368127384"
              target="_blank" rel="noopener">node/368127384</a>
         </td>
       </tr>
@@ -1549,7 +1555,7 @@
         <td></td>
         <td>amenity=bar</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/412344987"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=412344987"
              target="_blank" rel="noopener">node/412344987</a>
         </td>
       </tr>
@@ -1561,7 +1567,7 @@
         <td></td>
         <td>amenity=restaurant</td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/412347072"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=412347072"
              target="_blank" rel="noopener">node/412347072</a>
         </td>
       </tr>
@@ -1573,7 +1579,7 @@
         <td></td>
         <td></td>
         <td class="num muted">
-          <a href="https://www.openstreetmap.org/node/540367575"
+          <a href="https://www.openstreetmap.org/edit?editor=id&node=540367575"
              target="_blank" rel="noopener">node/540367575</a>
         </td>
       </tr>
