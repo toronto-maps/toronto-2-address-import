@@ -26,8 +26,10 @@ exploration pages (`/streets`, `/source/multi`, `/osm/multi*`, `/osm`,
    - Fall back to the most recent run if none uploaded.
 4. Run static export: `python -m t2.static_export --run <id> --out <this repo>/docs/pilot`
    (pass the absolute path — a relative `--out` would land in the engine checkout).
-5. Show `git status docs/` so the user can eyeball the diff before pushing.
-6. Stop. Do **not** commit or push — that's `/gh-push`'s job.
+5. Check links: `python scripts/check_site_links.py <this repo>/docs` from the
+   engine. It must print `ok`; a dead link is a blocker, surface it verbatim.
+6. Show `git status docs/` so the user can eyeball the diff before pushing.
+7. Stop. Do **not** commit or push — that's `/gh-push`'s job.
 
 ## Notes
 
